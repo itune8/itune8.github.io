@@ -63,7 +63,7 @@ export function Experience() {
                         <Badge
                           variant={isFirst ? "default" : "outline"}
                           className={`mb-2 text-[10px] sm:text-[11px] whitespace-nowrap ${
-                            isFirst ? "bg-accent hover:bg-accent" : "group-hover:border-accent/50"
+                            isFirst ? "bg-accent hover:bg-accent text-black font-semibold" : "group-hover:border-accent/50"
                           }`}
                         >
                           {exp.duration.split(" - ")[0]}

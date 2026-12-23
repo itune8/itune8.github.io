@@ -22,9 +22,9 @@ interface ProfileCardProps {
 
 export function ProfileCard({
   name = "Sahil Kumar",
-  role = "Product Engineer & QA Specialist",
+  role = "Chief Technology Officer @ Blend",
   email = "sahilgulmohur@gmail.com",
-  avatarSrc = "/Profile_vid.mp4",
+  avatarSrc = "/profile.jpg",
   statusText = "Available for work",
   statusColor = "bg-green-500",
   glowText = "Currently High on Creativity",
