@@ -9,7 +9,7 @@ export const ME = {
   medium: "https://medium.com/@sahil_520",
   devto: "https://dev.to/sahilsblend90",
   company: "https://blendapp.ai",
-  resume: "https://drive.google.com/file/d/1qBbpNGWBBRRFeIYI3fiTLIaQuE6RKKt5/preview",
+  resume: "/Sahil_Kumar_Resume.pdf",
 };
 
 export const experiences = [
