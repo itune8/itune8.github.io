@@ -3,6 +3,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github, Linkedin, Menu, X } from "lucide-react";
+
+import { MediumIcon } from "@/components/icons/brand-icons";
+import { SocialLinks } from "@/components/shared/social-links";
 import { Button } from "@/components/ui/button";
 import { ME } from "@/data";
 
@@ -10,7 +13,7 @@ interface NavbarProps {
   onResumeClick: () => void;
 }
 
-const navItems = ["About", "Experience", "Projects", "Contact"];
+const navItems = ["About", "Experience", "Projects", "Writing", "Contact"];
 
 export function Navbar({ onResumeClick }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -21,7 +24,7 @@ export function Navbar({ onResumeClick }: NavbarProps) {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
-      const sections = ["home", "about", "experience", "projects", "contact"];
+      const sections = ["home", "about", "experience", "projects", "writing", "contact"];
       const current = sections.find((section) => {
         const element = document.getElementById(section);
         if (element) {
@@ -63,7 +66,8 @@ export function Navbar({ onResumeClick }: NavbarProps) {
             {/* Logo */}
             <motion.button
               onClick={() => scrollToSection("home")}
-              className="text-2xl font-bold text-accent"
+              aria-label="Back to top"
+              className="text-2xl font-bold text-accent min-h-[44px] min-w-[44px]"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -102,7 +106,8 @@ export function Navbar({ onResumeClick }: NavbarProps) {
                 href={ME.github}
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 rounded-lg hover:bg-white/5 transition-colors hidden sm:block"
+                aria-label="GitHub"
+                className="p-2.5 rounded-lg hover:bg-white/5 transition-colors hidden sm:block"
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -112,11 +117,23 @@ export function Navbar({ onResumeClick }: NavbarProps) {
                 href={ME.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="p-2 rounded-lg hover:bg-white/5 transition-colors hidden sm:block"
+                aria-label="LinkedIn"
+                className="p-2.5 rounded-lg hover:bg-white/5 transition-colors hidden sm:block"
                 whileHover={{ scale: 1.1, rotate: -5 }}
                 whileTap={{ scale: 0.95 }}
               >
                 <Linkedin className="w-5 h-5 text-white/70 hover:text-accent transition-colors" />
+              </motion.a>
+              <motion.a
+                href={ME.medium}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Medium"
+                className="p-2.5 rounded-lg hover:bg-white/5 transition-colors hidden lg:block"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <MediumIcon className="w-5 h-5 text-white/70 hover:text-accent transition-colors" />
               </motion.a>
               <Button onClick={onResumeClick} size="sm" className="hidden sm:flex">
                 Resume
@@ -124,7 +141,8 @@ export function Navbar({ onResumeClick }: NavbarProps) {
 
               {/* Mobile Menu Button */}
               <motion.button
-                className="p-2 rounded-lg hover:bg-white/5 md:hidden"
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                className="p-2.5 rounded-lg hover:bg-white/5 md:hidden"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 whileTap={{ scale: 0.95 }}
               >
@@ -164,23 +182,8 @@ export function Navbar({ onResumeClick }: NavbarProps) {
                   {item}
                 </motion.button>
               ))}
-              <div className="flex items-center gap-4 pt-4 border-t border-white/10">
-                <a
-                  href={ME.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-2 rounded-lg hover:bg-white/5"
-                >
-                  <Github className="w-5 h-5" />
-                </a>
-                <a
-                  href={ME.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-2 rounded-lg hover:bg-white/5"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+                <SocialLinks />
                 <Button onClick={onResumeClick} size="sm" className="ml-auto">
                   Resume
                 </Button>

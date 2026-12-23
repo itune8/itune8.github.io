@@ -1,17 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Briefcase, Award, CheckCircle } from "lucide-react";
+import { Users, ShieldCheck, CreditCard, Bot } from "lucide-react";
 import { RevealAnimation, StaggerContainer, StaggerItem } from "@/components/shared/RevealAnimation";
 import { Badge } from "@/components/ui/badge";
-import { skills, stats } from "@/data";
+import { CountUp } from "@/components/shared/CountUp";
+import { SystemFlow } from "@/components/ui/system-flow";
+import { skills, scaleStats } from "@/data";
 
-const statCards = [
-  { icon: Code2, label: "Clean Code", value: "Always" },
-  { icon: Briefcase, label: "Projects", value: stats.projectsCount },
-  { icon: Award, label: "Hackathons", value: stats.hackathons },
-  { icon: CheckCircle, label: "Test Suites", value: stats.testSuites },
-];
+const statIcons = [Users, ShieldCheck, CreditCard, Bot];
 
 export function About() {
   return (
@@ -30,21 +27,23 @@ export function About() {
           <RevealAnimation delay={0.1}>
             <div className="space-y-4 text-white/70 leading-relaxed">
               <p>
-                I'm a passionate Product Engineer with a keen eye for detail and a love for creating
-                seamless user experiences. Currently working at{" "}
-                <span className="text-accent font-medium">Blend (Dubai - Remote)</span>, I specialize in
-                building responsive, performant web applications using modern technologies.
+                I'm the <span className="text-accent font-medium">Chief Technology Officer at Blend</span>,
+                the ticketing and event platform scaling across MENA, working on-site in Dubai.
+                Anyone can write code now. The hard part is the system design: thousands of people
+                hitting "buy" in the same second, across many events at once, with no room for a
+                single mistake.
               </p>
               <p>
-                My journey in tech has been diverse - from developing full-stack applications to ensuring
-                quality through rigorous testing. Previously at{" "}
-                <span className="text-accent font-medium">HyperBrain Labs</span> and{" "}
-                <span className="text-accent font-medium">Josh Technology Group</span>, this unique
-                combination gives me a holistic view of the development lifecycle.
+                That's what I build: <span className="text-accent font-medium">zero-downtime deploys</span>,
+                a waiting room load-tested for a million users, atomic seat holds that expire on their own,
+                and payments that fail closed across 11 rails. Checkout, door scans, the CRM and messaging
+                talk through durable queues, so one slow service never blocks a sale.
               </p>
               <p>
-                I'm particularly interested in SaaS platforms, performance optimization, and creating
-                intuitive user interfaces that solve real-world problems.
+                I also run go-to-market: sales and marketing pipelines, SEO and GEO, and Google Ads.
+                Before Blend I was the founding engineer at{" "}
+                <span className="text-accent font-medium">HyperBrain Labs</span> and tested at scale at{" "}
+                <span className="text-accent font-medium">Josh Technology Group</span>.
               </p>
             </div>
           </RevealAnimation>
@@ -52,27 +51,42 @@ export function About() {
           {/* Stats Cards - Right side */}
           <RevealAnimation delay={0.2}>
             <StaggerContainer className="grid grid-cols-2 gap-4" staggerDelay={0.1}>
-              {statCards.map((stat, index) => (
-                <StaggerItem key={index}>
-                  <motion.div
-                    className="p-5 rounded-xl bg-white/5 border border-white/10 hover:border-accent/30 transition-all group"
-                    whileHover={{ y: -4 }}
-                  >
-                    <stat.icon className="w-6 h-6 text-accent mb-3 group-hover:scale-110 transition-transform" />
-                    <div className="text-2xl font-bold mb-1 group-hover:text-accent transition-colors">
-                      {stat.value}
-                    </div>
-                    <div className="text-xs text-white/50">{stat.label}</div>
-                  </motion.div>
-                </StaggerItem>
-              ))}
+              {scaleStats.map((stat, index) => {
+                const Icon = statIcons[index % statIcons.length];
+                return (
+                  <StaggerItem key={stat.label}>
+                    <motion.div
+                      className="relative overflow-hidden p-5 rounded-xl bg-white/5 border border-white/10 hover:border-accent/40 transition-all group"
+                      whileHover={{ y: -6, scale: 1.02 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                    >
+                      <motion.div
+                        aria-hidden="true"
+                        className="absolute -inset-px bg-gradient-to-br from-accent/0 via-accent/10 to-accent/0 opacity-0 group-hover:opacity-100 transition-opacity"
+                      />
+                      <Icon className="relative w-6 h-6 text-accent mb-3 group-hover:scale-110 transition-transform" aria-hidden="true" />
+                      <div className="relative text-3xl font-bold mb-1 group-hover:text-accent transition-colors tabular-nums">
+                        <CountUp value={stat.value} suffix={stat.suffix} />
+                      </div>
+                      <div className="relative text-xs text-white/50">{stat.label}</div>
+                    </motion.div>
+                  </StaggerItem>
+                );
+              })}
             </StaggerContainer>
           </RevealAnimation>
         </div>
 
+        {/* System flow */}
+        <RevealAnimation delay={0.25}>
+          <div className="mb-16">
+            <SystemFlow />
+          </div>
+        </RevealAnimation>
+
         {/* Skills */}
         <RevealAnimation delay={0.3}>
-          <h3 className="text-xl font-semibold mb-6">Technologies I work with</h3>
+          <h3 className="text-xl font-semibold mb-6">How I build</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {Object.entries(skills).map(([category, items]) => (
               <motion.div

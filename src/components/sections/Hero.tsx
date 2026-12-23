@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState, Suspense } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin } from "lucide-react";
+import { MediumIcon, DevToIcon } from "@/components/icons/brand-icons";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ME, typewriterRoles } from "@/data";
+import { ME, typewriterRoles, stats } from "@/data";
 import dynamic from "next/dynamic";
 
 const Scene = dynamic(
@@ -56,12 +57,16 @@ function Typewriter() {
   );
 }
 
-interface HeroProps {
-  githubContributions: number;
-}
-
-export function Hero({ githubContributions }: HeroProps) {
+export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [show3D, setShow3D] = useState(false);
+
+  useEffect(() => {
+    // The 3D scene is heavy on phones: only load it on wide screens without reduced motion.
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setShow3D(wide && !calm);
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -99,7 +104,11 @@ export function Hero({ githubContributions }: HeroProps) {
             </div>
           }
         >
-          <Scene />
+          {show3D ? (
+            <Scene />
+          ) : (
+            <div className="w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(255,107,53,0.18),transparent_60%)]" />
+          )}
         </Suspense>
       </div>
 
@@ -128,7 +137,7 @@ export function Hero({ githubContributions }: HeroProps) {
               >
                 <Badge variant="success" className="gap-2">
                   <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                  Available for work
+                  CTO @ Blend · Dubai
                 </Badge>
               </motion.div>
 
@@ -138,7 +147,18 @@ export function Hero({ githubContributions }: HeroProps) {
                 transition={{ delay: 0.4 }}
                 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4"
               >
-                {ME.name}
+                {ME.name.split("").map((ch, i) => (
+                  <motion.span
+                    key={i}
+                    className="inline-block"
+                    initial={{ opacity: 0, y: 40, rotateX: -80 }}
+                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                    transition={{ delay: 0.45 + i * 0.04, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    whileHover={{ y: -8, color: "#ff6b35" }}
+                  >
+                    {ch === " " ? "\u00A0" : ch}
+                  </motion.span>
+                ))}
               </motion.h1>
 
               <motion.h2
@@ -166,7 +186,7 @@ export function Hero({ githubContributions }: HeroProps) {
                 transition={{ delay: 0.7 }}
                 className="flex flex-wrap gap-4 mb-8 justify-center lg:justify-start"
               >
-                <Button onClick={() => scrollToSection("projects")}>
+                <Button onClick={() => scrollToSection("experience")}>
                   View Work
                 </Button>
                 <Button variant="outline" onClick={() => scrollToSection("contact")}>
@@ -185,11 +205,11 @@ export function Hero({ githubContributions }: HeroProps) {
                   href={ME.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:border-green-500/50 hover:bg-green-500/5 transition-all text-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg bg-white/5 border border-white/10 hover:border-green-500/50 hover:bg-green-500/5 transition-all text-sm"
                 >
                   <Github className="w-4 h-4 text-green-400" />
                   <span className="text-white/70">
-                    <span className="font-semibold text-green-400">{githubContributions}+</span> commits
+                    <span className="font-semibold text-green-400">{stats.commitsLabel}</span> commits in {stats.commitsYear}
                   </span>
                 </a>
 
@@ -197,12 +217,37 @@ export function Hero({ githubContributions }: HeroProps) {
                   href={ME.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all text-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all text-sm"
                 >
                   <Linkedin className="w-4 h-4 text-blue-400" />
                   <span className="text-white/70">
-                    <span className="font-semibold text-blue-400">120K+</span> impressions
+                    <span className="font-semibold text-blue-400">{stats.linkedInImpressions}</span> LinkedIn impressions
                   </span>
+                </a>
+              </motion.div>
+
+              {/* Writing links */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.9 }}
+                className="flex flex-wrap gap-3 mt-3 justify-center lg:justify-start"
+              >
+                <a
+                  href={ME.medium}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg bg-white/5 border border-white/10 hover:border-accent/50 hover:bg-accent/5 transition-all text-sm text-white/70"
+                >
+                  <MediumIcon className="w-4 h-4 text-white" /> Medium
+                </a>
+                <a
+                  href={ME.devto}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg bg-white/5 border border-white/10 hover:border-accent/50 hover:bg-accent/5 transition-all text-sm text-white/70"
+                >
+                  <DevToIcon className="w-4 h-4 text-white" /> dev.to
                 </a>
               </motion.div>
             </motion.div>
@@ -262,8 +307,8 @@ export function Hero({ githubContributions }: HeroProps) {
                   transition={{ delay: 1, duration: 0.5 }}
                   className="absolute -bottom-2 -right-2 bg-black border-2 border-accent/40 rounded-xl px-4 py-2 shadow-xl"
                 >
-                  <div className="text-accent font-bold text-lg">1+ Yrs</div>
-                  <div className="text-white/50 text-xs">Experience</div>
+                  <div className="text-accent font-bold text-lg">300K+</div>
+                  <div className="text-white/50 text-xs">People served</div>
                 </motion.div>
               </div>
             </motion.div>
@@ -275,11 +320,12 @@ export function Hero({ githubContributions }: HeroProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
         >
           <motion.button
             onClick={() => scrollToSection("about")}
-            className="p-2 rounded-full border border-white/20 hover:border-accent/50 transition-colors"
+            aria-label="Scroll to about"
+            className="p-3.5 rounded-full border border-white/20 hover:border-accent/50 transition-colors"
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
           >

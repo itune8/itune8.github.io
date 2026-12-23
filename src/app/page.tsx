@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -9,44 +9,28 @@ import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Contact } from "@/components/sections/Contact";
-import { ME, stats } from "@/data";
+import { Marquee } from "@/components/sections/Marquee";
+import { Writing } from "@/components/sections/Writing";
+import { CursorSpotlight } from "@/components/shared/cursor-spotlight";
+import { ScrollProgress } from "@/components/shared/scroll-progress";
+import { ME } from "@/data";
 
 export default function Portfolio() {
   const [showResume, setShowResume] = useState(false);
-  const [githubContributions, setGithubContributions] = useState(stats.githubContributionsFallback);
-
-  useEffect(() => {
-    const fetchGithubStats = async () => {
-      try {
-        const username = "itune8";
-        const response = await fetch(
-          `https://github-contributions-api.jogruber.de/v4/${username}`
-        );
-        const data = await response.json();
-        if (data && data.total) {
-          const totalContributions = Object.values(data.total).reduce(
-            (sum: number, count) => sum + (count as number),
-            0
-          );
-          setGithubContributions(totalContributions);
-        }
-      } catch {
-        // Keep default value on error
-      }
-    };
-
-    fetchGithubStats();
-  }, []);
 
   return (
     <div className="min-h-screen bg-black text-white">
+      <ScrollProgress />
+      <CursorSpotlight />
       <Navbar onResumeClick={() => setShowResume(true)} />
 
-      <main>
-        <Hero githubContributions={githubContributions} />
+      <main className="relative z-[2]">
+        <Hero />
+        <Marquee />
         <About />
         <Experience />
         <Projects />
+        <Writing />
         <Contact />
       </main>
 
